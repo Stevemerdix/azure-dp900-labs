@@ -1,1 +1,59 @@
-# azure-dp900-labs
+# Azure DP-900 Labs
+
+Hands-on Azure data labs by **Stephen Adu-Boahen**: a physician-trained (MBBS) business analyst building skills in Azure, SQL and healthcare data.
+
+I'm working through the Microsoft Azure Data Fundamentals (DP-900) topics with real cloud resources, not just reading. Each lab has the code, screenshots and notes on what I learned.
+
+## Labs
+
+| Lab | Topic | Status |
+|-----|-------|--------|
+| 01: Azure SQL Database | Relational data, SQL queries, CRUD | Complete |
+| 02: Azure Storage | Blob, Table and File storage | Planned |
+| 03: Azure Cosmos DB | Non-relational (JSON) data | Planned |
+| 04: Power BI | Reporting on Azure SQL data | Planned |
+| 05: Healthcare analytics project | Synthetic patient data, SQL and Power BI | Planned |
+
+## Lab 01: Azure SQL Database
+
+**Environment:** Azure SQL Database (free offer, serverless), AdventureWorksLT sample data, Azure portal Query editor.
+
+**Setup:** deployed with overage billing disabled, a $5 monthly budget alert, and a firewall rule limited to my client IP.
+
+| # | Skill | Query | Result |
+|---|-------|-------|--------|
+| 1 | SELECT, TOP, ORDER BY | [sql](01_top_products.sql) | [png](01_top_products.png) |
+| 2 | WHERE with AND | [sql](02_where.sql) | [png](02_where.png) |
+| 3 | GROUP BY, COUNT, AVG | [sql](03_groupby.sql) | [png](03_groupby.png) |
+| 4 | JOIN across tables | [sql](04_join.sql) | [png](04_join.png) |
+| 5 | CREATE TABLE | [sql](05_create_table.sql) | [png](05_create_table.png) |
+| 6 | INSERT | [sql](06_insert.sql) | [png](06_insert.png) |
+| 7 | UPDATE | [sql](07_update.sql) | [png](07_update.png) |
+| 8 | DELETE | [sql](08_delete.sql) | [png](08_delete.png) |
+
+### Example: top products by price
+
+```sql
+SELECT TOP 10 ProductID, Name, Color, ListPrice
+FROM SalesLT.Product
+ORDER BY ListPrice DESC;
+```
+
+![Top products query](01_top_products.png)
+
+### Key takeaways
+
+- Primary and foreign keys link tables, which is what makes a database relational.
+- `NULL` means unknown, so use `IS NULL` or `IS NOT NULL`, never `= NULL`.
+- Always use `WHERE` with `UPDATE` and `DELETE`, or you change every row.
+- Cloud cost control: free tier, budget alerts, and deleting resources after labs.
+
+> The `Patients` table uses **fake data only**. No real patient information is used in this repo.
+
+## Goal
+
+Healthcare data and analytics roles on Azure. Next steps: DP-900, PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/stephen-adu-boahen-360a3326a)
