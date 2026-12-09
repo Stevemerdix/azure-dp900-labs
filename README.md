@@ -52,4 +52,26 @@ ORDER BY ListPrice DESC;
 
 ## Lab 02: Azure Storage
 
-**Environment:** one general-purpose v2
+
+**Environment:** one general-purpose v2 storage account (Standard performance, locally-redundant storage) in Central US.
+
+| Storage type | What I did | Screenshot |
+|--------------|-----------|------------|
+| Blob (unstructured files) | Created a private container and uploaded a file | [png](09_blob_container.png) |
+| Table (NoSQL key-value) | Created a table and added entities, one with an extra property | [png](10_table_storage.png) |
+| Files (network share) | Created an SMB file share and uploaded a file | [png](11_file_share.png) |
+
+### Key takeaways
+
+- Blob storage holds unstructured data (files, images, video) in a storage account → container → blob hierarchy.
+- Table storage is schemaless: different rows can have different properties, unlike a SQL table with fixed columns.
+- Azure Files provides a managed network file share.
+- LRS keeps three copies of the data in one region, the cheapest redundancy option.
+
+## Goal
+
+Healthcare data and analytics roles on Azure. Next steps: DP-900, PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/stephen-adu-boahen-360a3326a)
