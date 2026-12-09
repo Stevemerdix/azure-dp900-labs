@@ -10,7 +10,7 @@ I'm working through the Microsoft Azure Data Fundamentals (DP-900) topics with r
 |-----|-------|--------|
 | 01: Azure SQL Database | Relational data, SQL queries, CRUD | Complete |
 | 02: Azure Storage | Blob, Table and File storage | Complete |
-| 03: Azure Cosmos DB | Non-relational (JSON) data | Planned |
+| 03: Azure Cosmos DB | Non-relational (JSON) data | Complete |
 | 04: Power BI | Reporting on Azure SQL data | Planned |
 | 05: Healthcare analytics project | Synthetic patient data, SQL and Power BI | Planned |
 
@@ -52,7 +52,6 @@ ORDER BY ListPrice DESC;
 
 ## Lab 02: Azure Storage
 
-
 **Environment:** one general-purpose v2 storage account (Standard performance, locally-redundant storage) in Central US.
 
 | Storage type | What I did | Screenshot |
@@ -67,6 +66,22 @@ ORDER BY ListPrice DESC;
 - Table storage is schemaless: different rows can have different properties, unlike a SQL table with fixed columns.
 - Azure Files provides a managed network file share.
 - LRS keeps three copies of the data in one region, the cheapest redundancy option.
+
+## Lab 03: Azure Cosmos DB
+
+**Environment:** Azure Cosmos DB for NoSQL account (free tier, provisioned throughput at 400 RU/s), database `healthdb`, container `patients` with partition key `/clinicId`.
+
+| Step | What I did | Screenshot |
+|------|-----------|------------|
+| Documents | Added two JSON patient documents (fake data); one has a nested medications list | [png](12_cosmos_items.png) |
+| Query | Filtered documents with a SQL-style query | [png](13_cosmos_query.png) |
+
+### Key takeaways
+
+- Cosmos DB stores JSON documents in containers, with no fixed schema.
+- Documents can nest arrays and objects, which fits healthcare data standards like FHIR.
+- The partition key controls how data is distributed, and the free tier gives 1,000 RU/s and 25 GB.
+- Querying uses a SQL-like syntax (`SELECT ... FROM c WHERE ...`).
 
 ## Goal
 
