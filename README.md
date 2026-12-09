@@ -9,7 +9,7 @@ I'm working through the Microsoft Azure Data Fundamentals (DP-900) topics with r
 | Lab | Topic | Status |
 |-----|-------|--------|
 | 01: Azure SQL Database | Relational data, SQL queries, CRUD | Complete |
-| 02: Azure Storage | Blob, Table and File storage | Planned |
+| 02: Azure Storage | Blob, Table and File storage | Complete |
 | 03: Azure Cosmos DB | Non-relational (JSON) data | Planned |
 | 04: Power BI | Reporting on Azure SQL data | Planned |
 | 05: Healthcare analytics project | Synthetic patient data, SQL and Power BI | Planned |
@@ -50,10 +50,6 @@ ORDER BY ListPrice DESC;
 
 > The `Patients` table uses **fake data only**. No real patient information is used in this repo.
 
-## Goal
+## Lab 02: Azure Storage
 
-Healthcare data and analytics roles on Azure. Next steps: DP-900, PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
-
-## Connect
-
-[LinkedIn](https://www.linkedin.com/in/stephen-adu-boahen-360a3326a)
+**Environment:** one general-purpose v2
