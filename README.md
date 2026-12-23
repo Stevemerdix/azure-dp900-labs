@@ -12,7 +12,7 @@ I'm working through the Microsoft Azure Data Fundamentals (DP-900) topics with r
 | 02: Azure Storage | Blob, Table and File storage | Complete |
 | 03: Azure Cosmos DB | Non-relational (JSON) data | Complete |
 | 04: Power BI | Reporting on Azure SQL data | Complete |
-| 05: Healthcare analytics project | Synthetic patient data, SQL and Power BI | Planned |
+| 05: Healthcare analytics project | Synthetic patient data, SQL and Power BI | Complete |
 
 ## Lab 01: Azure SQL Database
 
@@ -115,13 +115,48 @@ The report file is [04_powerbi_report.pbix](04_powerbi_report.pbix). `Customer` 
 - Defining `Total Revenue` once as a measure, rather than dragging `LineTotal` into each visual, keeps every number consistent.
 - A Top N filter limits a table to its highest values. Sort by the measure, not alphabetically, so the ranking reads correctly.
 
-## Lab 05: Healthcare analytics project (planned)
+## Lab 05: Healthcare analytics project
 
-Synthetic patient data, modelled in SQL and reported in Power BI. Details to follow.
+**Environment:** Azure SQL Database `labdb` (new schema `clinical`), Python 3 to generate and load synthetic data, Power BI Desktop in Import mode.
+
+**Data:** all synthetic. 5,000 patients, 6,588 encounters and 6,588 diagnoses across four facilities and five departments, from January 2024 to November 2026. The generator uses a fixed random seed, so anyone who runs it gets the same dataset.
+
+| Table | Purpose | Key columns |
+|-------|---------|-------------|
+| `Facilities` | Hospitals and clinics | FacilityID, Name, FacilityType |
+| `Patients` | One row per patient (no names or identifiers) | PatientID, Sex, BirthYear, PostcodeArea |
+| `Encounters` | One admission per row | EncounterID, PatientID, FacilityID, AdmitDate, DischargeDate, Department |
+| `Diagnoses` | Diagnosis for each encounter | DiagnosisID, EncounterID, ICD10Code, Description, Severity |
+
+**Files in this repo:**
+- [05_create_schema.sql](05_create_schema.sql): creates the `clinical` schema and four tables
+- [05_generate_data.py](05_generate_data.py): generates the synthetic data and loads it into Azure SQL
+- [05_healthcare_dashboard.pbix](05_healthcare_dashboard.pbix): the Power BI report
+
+**KPI definitions:**
+- **Total admissions:** count of encounters.
+- **Average length of stay:** average days between admission and discharge.
+- **30-day readmission rate:** the share of encounters where the same patient was admitted again within 30 days of discharge.
+
+**Dashboard pages:**
+- **Overview:** KPI cards, admissions by month, admissions by facility.
+- **Clinical:** most common diagnoses, length of stay by department, severity mix, department summary.
+
+![Overview page](05_overview.png)
+
+![Clinical page](05_clinical.png)
+
+**Results:** 6,588 admissions, an average length of stay of 4.6 days, and a 30-day readmission rate of 7.4%. Orthopaedics has the longest average stay at 8.0 days.
+
+### Key takeaways
+
+- **Some metrics need row-level logic.** The readmission flag compares each encounter with the same patient's next admission, so it has to be a calculated column. A measure can't do that, and entering it as one gives a "single value" error.
+- **Averages and totals are measures.** Average length of stay and the readmission rate aggregate across rows, so they're measures built on top of the columns.
+- **Check the date range before reading a trend.** The data ends on 30 November 2026, so December 2026 has no admissions. Plotting by month alone made December look like a drop, so the chart uses Year and Month to keep the years separate.
 
 ## Goal
 
-Healthcare data and analytics roles on Azure. Next steps: Lab 05 (healthcare analytics project), PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
+Healthcare data and analytics roles on Azure. Next steps: PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
 
 ## Connect
 
