@@ -11,7 +11,7 @@ I'm working through the Microsoft Azure Data Fundamentals (DP-900) topics with r
 | 01: Azure SQL Database | Relational data, SQL queries, CRUD | Complete |
 | 02: Azure Storage | Blob, Table and File storage | Complete |
 | 03: Azure Cosmos DB | Non-relational (JSON) data | Complete |
-| 04: Power BI | Reporting on Azure SQL data | Planned |
+| 04: Power BI | Reporting on Azure SQL data | Complete |
 | 05: Healthcare analytics project | Synthetic patient data, SQL and Power BI | Planned |
 
 ## Lab 01: Azure SQL Database
@@ -83,9 +83,45 @@ ORDER BY ListPrice DESC;
 - The partition key controls how data is distributed, and the free tier gives 1,000 RU/s and 25 GB.
 - Querying uses a SQL-like syntax (`SELECT ... FROM c WHERE ...`).
 
+## Lab 04: Power BI
+
+**Environment:** Power BI Desktop on Windows, connected to the `labdb` database from Lab 01 in Import mode. Five tables loaded: `Customer`, `Product`, `ProductCategory`, `SalesOrderHeader` and `SalesOrderDetail` (the `SalesLT` schema).
+
+**Data model:** each link runs from the "one" side to the "many" side.
+- `ProductCategory` (1) → `Product` (*)
+- `Product` (1) → `SalesOrderDetail` (*)
+- `SalesOrderHeader` (1) → `SalesOrderDetail` (*)
+- `Customer` (1) → `SalesOrderHeader` (*)
+
+**Measure:** one DAX measure, reused by every visual so they all calculate the same number.
+
+```dax
+Total Revenue = SUM('SalesLT SalesOrderDetail'[LineTotal])
+```
+
+| Visual | What it shows |
+|--------|---------------|
+| Card | Total revenue ($709K) |
+| Bar chart | Revenue by product category, sorted highest to lowest |
+| Table | Top 10 products by revenue, using a Top N filter (total $272,221) |
+
+![Power BI report](04_powerbi_report.png)
+
+The report file is [04_powerbi_report.pbix](04_powerbi_report.pbix). `Customer` is loaded but not used in these visuals, so it's ready for the healthcare project in Lab 05.
+
+### Key takeaways
+
+- Power BI detected the relationships automatically from the key columns, but I checked the direction of each one: the "one" side is the lookup table, and the "many" side holds the transactions.
+- Defining `Total Revenue` once as a measure, rather than dragging `LineTotal` into each visual, keeps every number consistent.
+- A Top N filter limits a table to its highest values. Sort by the measure, not alphabetically, so the ranking reads correctly.
+
+## Lab 05: Healthcare analytics project (planned)
+
+Synthetic patient data, modelled in SQL and reported in Power BI. Details to follow.
+
 ## Goal
 
-Healthcare data and analytics roles on Azure. Next steps: DP-900, PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
+Healthcare data and analytics roles on Azure. Next steps: Lab 05 (healthcare analytics project), PL-300 (Power BI), then healthcare data standards (FHIR/HL7).
 
 ## Connect
 
