@@ -2,7 +2,7 @@
 
 Hands-on Azure data labs by **Stephen Adu-Boahen**: a physician-trained (MBBS) business analyst building skills in Azure, SQL and healthcare data.
 
-I'm working through the Microsoft Azure Data Fundamentals (DP-900) topics with real cloud resources, not just reading. Each lab has the code, screenshots and notes on what I learned.
+I passed the Microsoft Azure Data Fundamentals (DP-900) exam in December 2026. These labs are the hands-on practice behind it, using real cloud resources rather than just reading. Each lab has the code, screenshots and notes on what I learned.
 
 ## Labs
 
